@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides | Hype or Real Lab</title>
+<meta name="description" content="Setup guides from the Hype or Real Lab videos.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14161b;color:#f4f1ea;font:18px/1.6 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+main{max-width:700px;margin:0 auto;padding:44px 20px 72px}header{font-size:15px;color:#b9b6af}h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:10px 0 14px;text-wrap:balance}
+h2{font-size:23px;margin:42px 0 8px}p,li{max-width:64ch}a{color:#f4f1ea;text-underline-offset:3px}li{margin:7px 0}ol,ul{padding-left:24px}
+.stop{background:#1f232b;border:2px solid #ffc83d;border-radius:12px;padding:16px 18px;margin:24px 0}.stop p{margin:0 0 8px}.stop p:last-child{margin:0}
+pre{background:#1f232b;border-radius:10px;padding:14px 16px;overflow-x:auto;font:15px/1.55 Consolas,ui-monospace,monospace}pre.wrap{white-space:pre-wrap}
+code{font:0.9em Consolas,ui-monospace,monospace}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #343a45;font-weight:400;vertical-align:top}th{color:#b9b6af;width:44%}
+button{font:inherit;font-size:15px;background:#f4f1ea;color:#14161b;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}footer{margin-top:52px;color:#b9b6af;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>Hype or Real Lab</header>
+<h1>Guides from the videos</h1>
+<p>I run AI claims on my own PC and give each one a verdict. You can copy the setups here.</p>
+<ul>
+<li><a href="local.html">The local AI setup I use instead</a>: a 35B model on a 16 GB graphics card</li>
+</ul>
+<footer>Tested in December 2026 on an RTX 4070 Ti SUPER (16 GB) with 32 GB of RAM, on Windows 11.</footer>
+</main>
+<script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(t);b.textContent='Selected, press Ctrl+C'}})</script>
+</body>
+</html>

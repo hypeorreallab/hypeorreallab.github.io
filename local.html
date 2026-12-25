@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The local AI setup I use instead | Hype or Real Lab</title>
+<meta name="description" content="Run a 35B model on a 16 GB graphics card with Ollama, and connect it to Claude Code.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14161b;color:#f4f1ea;font:18px/1.6 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+main{max-width:700px;margin:0 auto;padding:44px 20px 72px}header{font-size:15px;color:#b9b6af}h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:10px 0 14px;text-wrap:balance}
+h2{font-size:23px;margin:42px 0 8px}p,li{max-width:64ch}a{color:#f4f1ea;text-underline-offset:3px}li{margin:7px 0}ol,ul{padding-left:24px}
+.stop{background:#1f232b;border:2px solid #ffc83d;border-radius:12px;padding:16px 18px;margin:24px 0}.stop p{margin:0 0 8px}.stop p:last-child{margin:0}
+pre{background:#1f232b;border-radius:10px;padding:14px 16px;overflow-x:auto;font:15px/1.55 Consolas,ui-monospace,monospace}pre.wrap{white-space:pre-wrap}
+code{font:0.9em Consolas,ui-monospace,monospace}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #343a45;font-weight:400;vertical-align:top}th{color:#b9b6af;width:44%}
+button{font:inherit;font-size:15px;background:#f4f1ea;color:#14161b;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}footer{margin-top:52px;color:#b9b6af;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>Hype or Real Lab</header>
+<h1>The local AI setup I use instead</h1>
+<p>You don't need a rented 96 GB GPU for this. I run Qwen 4, a 35-billion-parameter model, on a 16 GB gaming card. It costs me electricity.</p>
+<h2>What you need</h2>
+<ul>
+<li>A 16 GB graphics card. The model takes about 14 GB of it with these settings.</li>
+<li>32 GB of RAM, the minimum on <a href="https://ollama.com/batiai/qwen4-35b:iq3">the model's page</a>.</li>
+<li>25 GB of free disk space.</li>
+</ul>
+<h2>1. Install Ollama and get the model</h2>
+<p>Install <a href="https://ollama.com/download">Ollama</a> 0.40.21 or newer. Open a terminal and run:</p>
+<pre>ollama pull batiai/qwen4-35b:iq3</pre>
+<p>A third party, BatiAI, squeezed this version to about 3 bits so it fits. It carries the Apache 2.0 license.</p>
+<h2>2. Give it a longer memory</h2>
+<p>Create a text file called <code>Modelfile</code>, with no extension, and paste in these two lines:</p>
+<pre>FROM batiai/qwen4-35b:iq3
+PARAMETER num_ctx 32768</pre>
+<p>In the same folder, run:</p>
+<pre>ollama create qwen4-32k -f Modelfile
+ollama run qwen4-32k</pre>
+<h2>3. Check that it fits</h2>
+<p>Leave the chat open and run this in a second terminal:</p>
+<pre>ollama ps</pre>
+<p>Look for <code>100% GPU</code>. If you see a CPU share, close games, browsers and image tools, then load the model again. You can also lower <code>num_ctx</code> to 16384, which took about 13 GB on my card.</p>
+<h2>4. Connect it to Claude Code (optional)</h2>
+<p>I use the model as a coding agent for small jobs. Install <a href="https://docs.ollama.com/integrations/claude-code">Claude Code</a>, then run this in PowerShell:</p>
+<pre>$env:ANTHROPIC_BASE_URL = "http://localhost:11434"
+$env:ANTHROPIC_AUTH_TOKEN = "ollama"
+$env:ANTHROPIC_API_KEY = ""
+claude --model qwen4-32k</pre>
+<p>These lines last until you close the window. Ollama recommends 64K of memory or more for Claude Code. I stay at 32K to fit my card, so I give it short tasks.</p>
+<h2>What to expect</h2>
+<table>
+<tr><th scope="row">Speed on my card</th><td>About 120 tokens per second</td></tr>
+<tr><th scope="row">I use it for</th><td>Summaries, first-pass code review, small scripts</td></tr>
+<tr><th scope="row">I don't use it for</th><td>Large changes across many files</td></tr>
+<tr><th scope="row">Images</th><td>It can't read them in Ollama. Text only.</td></tr>
+</table>
+<p>Check its answers. On my tests it slipped now and then, and a 3-bit model gives up some quality to fit.</p>
+<footer>Tested in December 2026 on an RTX 4070 Ti SUPER (16 GB) with 32 GB of RAM, on Windows 11.</footer>
+</main>
+<script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(t);b.textContent='Selected, press Ctrl+C'}})</script>
+</body>
+</html>
