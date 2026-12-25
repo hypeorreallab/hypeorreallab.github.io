@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore an old photo on your own PC | Hype or Real Lab</title>
+<meta name="description" content="The model, settings and full prompt from the 100-year-old photo test.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14161b;color:#f4f1ea;font:18px/1.6 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+main{max-width:700px;margin:0 auto;padding:44px 20px 72px}header{font-size:15px;color:#b9b6af}h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:10px 0 14px;text-wrap:balance}
+h2{font-size:23px;margin:42px 0 8px}p,li{max-width:64ch}a{color:#f4f1ea;text-underline-offset:3px}li{margin:7px 0}ol,ul{padding-left:24px}
+.stop{background:#1f232b;border:2px solid #ffc83d;border-radius:12px;padding:16px 18px;margin:24px 0}.stop p{margin:0 0 8px}.stop p:last-child{margin:0}
+pre{background:#1f232b;border-radius:10px;padding:14px 16px;overflow-x:auto;font:15px/1.55 Consolas,ui-monospace,monospace}pre.wrap{white-space:pre-wrap}
+code{font:0.9em Consolas,ui-monospace,monospace}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #343a45;font-weight:400;vertical-align:top}th{color:#b9b6af;width:44%}
+button{font:inherit;font-size:15px;background:#f4f1ea;color:#14161b;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}footer{margin-top:52px;color:#b9b6af;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>Hype or Real Lab</header>
+<h1>Restore an old photo on your own PC</h1>
+<p>I used these settings on the 100-year-old portrait in the video. The photo stayed on my computer.</p>
+<h2>What you need</h2>
+<ul>
+<li>An NVIDIA card. My video memory peaked at 4.8 GB, with Windows and a browser open.</li>
+<li>About 9 GB of free disk space for the model files, plus room for the app.</li>
+<li>An internet connection for the setup. You can go offline after that.</li>
+</ul>
+<h2>Set it up</h2>
+<ol>
+<li>Install <a href="https://github.com/deepbeepmeep/Wan2GP">WanGP</a>, a free app that runs image and video models. On Windows, download the project and run <code>scripts\install.bat</code>, then <code>scripts\run.bat</code>.</li>
+<li>Open <code>http://localhost:7860</code> in your browser.</li>
+<li>Choose Flux 2, then Flux 2 Klein 4B. WanGP downloads the files on your first run.</li>
+<li>Add your scan as the reference image.</li>
+<li>Copy the settings and the prompt below, then generate.</li>
+</ol>
+<h2>My settings</h2>
+<table>
+<tr><th scope="row">Resolution</th><td>1440 x 1424 (2 megapixels). Match the shape of your own scan.</td></tr>
+<tr><th scope="row">Steps</th><td>4</td></tr>
+<tr><th scope="row">Seed</th><td>42</td></tr>
+<tr><th scope="row">Time</th><td>5 seconds with the model loaded, 30 seconds on the first run</td></tr>
+</table>
+<h2>The prompt</h2>
+<p>Swap my clothing and backdrop details for what you see in your own photo.</p>
+<pre class="wrap" id="prompt">Restore this vintage black-and-white studio photograph. Remove the scratches, dust, stains, fading, grain and the faint grid lines. Recover fine detail in the face, the sheer dark chador and the vertically striped garment. Keep the same person, the same facial features, expression, gaze, pose, framing, clothing and painted backdrop exactly as they are. Natural skin texture, clean tones from deep black to soft highlights. Keep it black and white. Do not beautify, add or remove anything.</pre>
+<button type="button" data-copy="prompt">Copy the prompt</button>
+<h2>Before you share the result</h2>
+<ul>
+<li>Compare the face with your scan at full size. The model fills in missing detail with a guess, and it can smooth the skin.</li>
+<li>Try two or three seeds and keep the one closest to the original.</li>
+<li>Keep the original scan next to the new file, and say that AI restored the photo.</li>
+</ul>
+<h2>License</h2>
+<p>Black Forest Labs released <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">FLUX.2 Klein 4B</a> under Apache 2.0. The bigger 9B version has a non-commercial license, so check which one you pick.</p>
+<footer>Tested in December 2026 on an RTX 4070 Ti SUPER (16 GB) with 32 GB of RAM, on Windows 11.</footer>
+</main>
+<script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(t);b.textContent='Selected, press Ctrl+C'}})</script>
+</body>
+</html>
